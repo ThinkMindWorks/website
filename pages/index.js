@@ -148,6 +148,7 @@ export default function Home() {
       <Head>
         <title>ThinkMindLabs — AI Lab. Born to Build.</title>
         <meta name="description" content="ThinkMindLabs is an AI Lab building deployment-ready AI products. OpenVoce.ai, Pravakta.ai, TalkBuy.ai, AgentForDoc.ai — AI that works from minute one." />
+        <meta name="business-profile-verification" content="5uaP5rjoBc0Ro6gWRY16w-MNSRGoIZUNyxIvGR0VpWA" />
       </Head>
 
       {/* HERO */}
