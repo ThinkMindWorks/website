@@ -1,6 +1,6 @@
 /**
  * AI Consulting Brief Generator API
- * Model: claude-3-5-haiku-20241022
+ * Model: claude-haiku-5-5
  * Features: Rate limiting, input validation, restricted topics, sanitization
  */
 
@@ -29,20 +29,45 @@ function isRestrictedTopic(text) {
 // CONFIG
 // ============================================================================
 const CONFIG = {
-  MODEL: 'claude-3-5-haiku-20241022',
+  MODEL: 'claude-haiku-5-5',
   MAX_TOKENS: 1500,
   TIMEOUT_MS: 30000,
   MAX_INPUT_LENGTH: 5000,
   MIN_INPUT_LENGTH: 30,
 }
 
+// Only the site's own origins may call this endpoint (no public cross-origin use).
+const ALLOWED_ORIGINS = [
+  'https://thinkmindlabs.com',
+  'https://www.thinkmindlabs.com',
+]
+
 // ============================================================================
 // RATE LIMITING (in-memory; suitable for single-instance Node.js on Hostinger)
+// Keyed on the real connection IP, never on a client-supplied header, so it
+// cannot be bypassed by rotating a self-chosen id.
 // ============================================================================
 const rateLimitStore = new Map()
+const RATE_LIMIT_PRUNE_INTERVAL_MS = 10 * 60 * 1000
+let lastPruneAt = Date.now()
+
+function pruneRateLimitStore(now) {
+  if (now - lastPruneAt < RATE_LIMIT_PRUNE_INTERVAL_MS) return
+  lastPruneAt = now
+  for (const [key, limit] of rateLimitStore) {
+    if (now > limit.hour.resetAt) rateLimitStore.delete(key)
+  }
+}
+
+function getClientIp(req) {
+  const forwarded = req.headers['x-forwarded-for']
+  if (forwarded) return forwarded.split(',')[0].trim()
+  return req.socket?.remoteAddress || 'unknown'
+}
 
 function checkRateLimit(clientId) {
   const now = Date.now()
+  pruneRateLimitStore(now)
 
   if (!rateLimitStore.has(clientId)) {
     rateLimitStore.set(clientId, {
@@ -144,7 +169,11 @@ Use tables, bullet points, clear formatting. Write for CTO/VP level.`
 // MAIN HANDLER
 // ============================================================================
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*')
+  const origin = req.headers.origin
+  if (origin && ALLOWED_ORIGINS.includes(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin)
+    res.setHeader('Vary', 'Origin')
+  }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS')
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Client-ID')
 
@@ -155,7 +184,9 @@ export default async function handler(req, res) {
   }
 
   const { problem } = req.body
-  const clientId = req.headers['x-client-id'] || req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anonymous'
+  // Rate-limit key is the real connection IP — never the client-supplied
+  // X-Client-ID header, which a caller can rotate to dodge the limit.
+  const clientId = getClientIp(req)
 
   // Validate input
   const validation = validateInput(problem)
@@ -199,11 +230,17 @@ export default async function handler(req, res) {
 
     const processingTimeMs = Date.now() - startTime
 
-    if (!response.content?.length || !response.content[0].text?.trim()) {
+    if (response.stop_reason === 'refusal') {
+      console.error(`[${new Date().toISOString()}] Refusal:`, response.stop_details)
+      return res.status(502).json({ error: 'Unable to generate response', message: 'Please rephrase your problem statement and try again.' })
+    }
+
+    const textBlock = response.content?.find(block => block.type === 'text')
+    if (!textBlock?.text?.trim()) {
       throw new Error('Empty response from Claude API')
     }
 
-    const brief = response.content[0].text
+    const brief = textBlock.text
 
     console.log(`[${new Date().toISOString()}] Success — ${processingTimeMs}ms — ${response.usage.output_tokens} output tokens`)
 
@@ -220,12 +257,14 @@ export default async function handler(req, res) {
     })
 
   } catch (error) {
-    console.error(`[${new Date().toISOString()}] Error:`, error.message)
+    // Log the real error server-side only; callers get a generic message
+    // so internal details (stack traces, upstream error text) never leak.
+    console.error(`[${new Date().toISOString()}] Error:`, error)
 
-    if (error.status === 401) return res.status(500).json({ error: 'Authentication failed', message: 'API key is invalid or expired.' })
-    if (error.status === 429) return res.status(429).json({ error: 'API rate limited', message: 'Claude API is rate limited. Please try again later.' })
-    if (error.status === 500) return res.status(503).json({ error: 'Service unavailable', message: 'Claude API is temporarily unavailable. Please try again.' })
+    if (error.status === 401) return res.status(500).json({ error: 'Authentication failed', message: 'Our AI service is temporarily unavailable. Please try again later.' })
+    if (error.status === 429) return res.status(429).json({ error: 'API rate limited', message: 'Our AI service is busy. Please try again shortly.' })
+    if (error.status === 500 || error.status === 503) return res.status(503).json({ error: 'Service unavailable', message: 'Our AI service is temporarily unavailable. Please try again.' })
 
-    return res.status(500).json({ error: 'Failed to generate consulting brief', message: error.message })
+    return res.status(500).json({ error: 'Failed to generate consulting brief', message: 'Something went wrong. Please try again.' })
   }
 }
