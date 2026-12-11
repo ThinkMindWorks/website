@@ -113,9 +113,34 @@ export default function Consult() {
   const handleScheduleSubmit = async (e) => {
     e.preventDefault()
     setScheduleStatus('sending')
-    // Simulate API call
-    await new Promise(r => setTimeout(r, 1200))
-    setScheduleStatus('success')
+    setErrorMsg('')
+
+    try {
+      const messageLines = [
+        'Requested a consulting call from the AI Consulting page.',
+        scheduleForm.phone ? `Phone: ${scheduleForm.phone}` : null,
+        problem ? `\nProblem statement:\n${problem}` : null,
+      ].filter(Boolean)
+
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: scheduleForm.name,
+          email: scheduleForm.email,
+          company: scheduleForm.company,
+          topic: 'Sales & Support',
+          message: messageLines.join('\n'),
+        }),
+      })
+      const data = await res.json()
+
+      if (!res.ok) throw new Error(data.error || 'Something went wrong.')
+      setScheduleStatus('success')
+    } catch (err) {
+      setErrorMsg(err.message || 'Failed to send your request. Please try again.')
+      setScheduleStatus('idle')
+    }
   }
 
   const formatAiResponse = (text) => {
@@ -271,7 +296,7 @@ export default function Consult() {
                 <button onClick={() => { setPhase('idle'); setErrorMsg('') }} className="btn btn-ghost" style={{ border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', fontSize: 13 }}>
                   ← Try again
                 </button>
-                <button onClick={() => setPhase('schedule')} className="btn btn-orange" style={{ padding: '10px 24px', fontSize: 13 }}>
+                <button onClick={() => { setErrorMsg(''); setPhase('schedule') }} className="btn btn-orange" style={{ padding: '10px 24px', fontSize: 13 }}>
                   Schedule a Call Instead →
                 </button>
               </div>
@@ -334,7 +359,7 @@ export default function Consult() {
                   <button onClick={() => { setPhase('idle'); setAiResponse(null) }} className="btn btn-ghost" style={{ border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', fontSize: 13 }}>
                     ← Edit problem statement
                   </button>
-                  <button onClick={() => setPhase('schedule')} className="btn btn-orange" style={{ padding: '10px 24px', fontSize: 13 }}>
+                  <button onClick={() => { setErrorMsg(''); setPhase('schedule') }} className="btn btn-orange" style={{ padding: '10px 24px', fontSize: 13 }}>
                     Schedule a Discovery Call →
                   </button>
                 </div>
@@ -365,6 +390,9 @@ export default function Consult() {
                     <p style={{ fontSize: 16, fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: 4, letterSpacing: '-0.02em' }}>Schedule your Discovery Call</p>
                     <p style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>30 minutes · Free · No commitment · With a ThinkMindLabs AI consultant</p>
                   </div>
+                  {errorMsg && (
+                    <p style={{ fontSize: 13, color: '#ff6060', lineHeight: 1.65, marginBottom: 16, fontFamily: 'var(--font-mono)' }}>{errorMsg}</p>
+                  )}
                   <form onSubmit={handleScheduleSubmit}>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, marginBottom: 16 }} className="schedule-form-grid">
                       <div className="form-group">
