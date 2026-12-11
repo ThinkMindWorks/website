@@ -150,11 +150,10 @@ export default async function handler(req, res) {
     disableUrlAccess: true,
   })
 
-  // ── 1. Notification email → contact@thinkmindlabs.com ──
+  // ── 1. Notification email → sam@thinkmindlabs.com ──
   const notificationMail = {
     from: `"ThinkMindLabs Contact" <${process.env.GMAIL_USER}>`,
-    to: 'contact@thinkmindlabs.com',
-    cc: 'sam@thinkmindlabs.com',
+    to: 'sam@thinkmindlabs.com',
     replyTo: email,
     subject: `[Contact Form] ${sanitizeForHeader(safeTopic)} — ${headerSafeName}`,
     html: `
@@ -332,7 +331,7 @@ export default async function handler(req, res) {
                   </p>
                   <p style="margin:0;font-size:12px;color:rgba(255,255,255,0.2);font-family:monospace;">
                     This is an automated confirmation. Please don't reply to this email —
-                    <a href="mailto:contact@thinkmindlabs.com" style="color:#ff6200;text-decoration:none;">contact@thinkmindlabs.com</a>
+                    <a href="mailto:sam@thinkmindlabs.com" style="color:#ff6200;text-decoration:none;">sam@thinkmindlabs.com</a>
                     for direct contact.
                   </p>
                 </td>
