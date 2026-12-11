@@ -91,7 +91,7 @@ export default function Contact() {
                 {[
                   { icon: '📍', label: 'Headquarters', value: 'Gurugram, Haryana, India' },
                   { icon: '📍', label: 'US Office', value: 'Palo Alto, CA — Bay Area' },
-                  { icon: '✉️', label: 'Email', value: 'contact@thinkmindlabs.com' },
+                  { icon: '✉️', label: 'Email', value: 'sam@thinkmindlabs.com' },
                   { icon: '🕐', label: 'Response time', value: 'Within 24 hours' },
                 ].map(info => (
                   <div key={info.label} style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
