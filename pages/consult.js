@@ -1,5 +1,5 @@
 import Head from 'next/head'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
 const PRACTICES = [
   {
@@ -57,6 +57,14 @@ const PROCESS = [
   { num: '05', title: 'Co-Pilot & Scale', time: 'Ongoing', desc: 'Analytics dashboard, performance monitoring, continuous improvement and scale planning as your AI matures.' },
 ]
 
+const THINKING_STAGES = [
+  'Reading your problem statement…',
+  'Understanding your business context…',
+  'Mapping relevant AI capabilities…',
+  'Structuring your solution brief…',
+  'Finalising recommendations…',
+]
+
 export default function Consult() {
   const [problem, setProblem] = useState('')
   const [phase, setPhase] = useState('idle') // idle | loading | response | schedule
@@ -65,9 +73,72 @@ export default function Consult() {
   const [scheduleStatus, setScheduleStatus] = useState('idle') // idle | sending | success
   const [errorMsg, setErrorMsg] = useState('')
   const [metadata, setMetadata] = useState(null)
+  const [isListening, setIsListening] = useState(false)
+  const [speechSupported, setSpeechSupported] = useState(false)
+  const [thinkingStep, setThinkingStep] = useState(0)
+  const recognitionRef = useRef(null)
+  const dictatedBaseRef = useRef('')
+
+  // Detect browser support for speech-to-text (Web Speech API — Chrome/Edge/Safari).
+  useEffect(() => {
+    const SpeechRecognition = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)
+    setSpeechSupported(!!SpeechRecognition)
+  }, [])
+
+  // Stop any active dictation when the component unmounts.
+  useEffect(() => {
+    return () => { recognitionRef.current?.stop() }
+  }, [])
+
+  // Cycle through the "thinking" stages while the brief is being generated.
+  useEffect(() => {
+    if (phase !== 'loading') {
+      setThinkingStep(0)
+      return
+    }
+    const id = setInterval(() => {
+      setThinkingStep(s => (s + 1 < THINKING_STAGES.length ? s + 1 : s))
+    }, 1700)
+    return () => clearInterval(id)
+  }, [phase])
+
+  const startListening = () => {
+    const SpeechRecognition = typeof window !== 'undefined' && (window.SpeechRecognition || window.webkitSpeechRecognition)
+    if (!SpeechRecognition) return
+
+    const recognition = new SpeechRecognition()
+    recognition.continuous = true
+    recognition.interimResults = true
+    recognition.lang = 'en-IN'
+    dictatedBaseRef.current = problem ? problem.trim() + ' ' : ''
+
+    recognition.onresult = (e) => {
+      let interim = ''
+      let finalChunk = ''
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const transcript = e.results[i][0].transcript
+        if (e.results[i].isFinal) finalChunk += transcript + ' '
+        else interim += transcript
+      }
+      if (finalChunk) dictatedBaseRef.current += finalChunk
+      setProblem((dictatedBaseRef.current + interim).slice(0, 5000))
+    }
+    recognition.onerror = () => setIsListening(false)
+    recognition.onend = () => setIsListening(false)
+
+    recognitionRef.current = recognition
+    recognition.start()
+    setIsListening(true)
+  }
+
+  const stopListening = () => {
+    recognitionRef.current?.stop()
+    setIsListening(false)
+  }
 
   const handleProblemSubmit = async () => {
     if (!problem.trim() || problem.trim().length < 30) return
+    stopListening()
     setPhase('loading')
     setAiResponse(null)
 
@@ -177,59 +248,44 @@ export default function Consult() {
         <meta name="description" content="ThinkMindLabs AI Consulting — helping enterprises discover, build and deploy custom AI solutions. Talk to our AI consulting practice." />
       </Head>
 
-      {/* HERO */}
-      <div className="page-hero" style={{ paddingBottom: 48 }}>
-        <div className="container">
-          <span className="section-label">AI Consulting Practice</span>
-          <h1 className="section-title" style={{ fontSize: 'clamp(36px, 6vw, 76px)', marginBottom: 16, maxWidth: 800 }}>
-            Your enterprise.<br /><em>AI-ready.</em>
-          </h1>
-          <p style={{ fontSize: 16, color: 'var(--color-text-secondary)', lineHeight: 1.75, maxWidth: 600, marginBottom: 28 }}>
-            ThinkMindLabs works with large enterprises to discover, design and deploy custom AI solutions — as products, models or sovereign stacks. We bring 100+ years of enterprise experience and an AI-native build team.
-          </p>
-          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-            <a href="#problem" className="btn btn-orange" style={{ padding: '12px 24px' }}>State Your Problem →</a>
-            <a href="#process" className="btn btn-ghost" style={{ border: '1px solid var(--color-border)', color: 'var(--color-text-primary)', padding: '12px 24px' }}>How We Work</a>
-          </div>
-        </div>
-      </div>
-
-      {/* TRUST BAR */}
-      <div style={{ borderBottom: '1px solid var(--color-border)', borderTop: '1px solid var(--color-border)', padding: '40px 0' }}>
-        <div className="container">
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 32, alignItems: 'flex-start' }}>
-            {[
-              { value: '100+', label: 'Years of Combined Enterprise Expertise', desc: 'Deep multi-industry experience drawn from decades of building and scaling enterprise systems.' },
-              { value: '1 Day', label: 'To Your First Operational AI Agent', desc: 'Rapid deployment framework that enables enterprises to launch a functioning agent in days, not months.' },
-              { value: '100%', label: 'Battle-Tested AI Delivery Model', desc: 'Methodologies shaped by delivering reliable AI outcomes for enterprise clients across industries.' },
-              { value: '6', label: 'Distinct Enterprise Verticals Supported', desc: 'Delivering AI transformation across multiple sectors with repeatable, domain-specific playbooks.' },
-            ].map(s => (
-              <div key={s.label} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontWeight: 800, letterSpacing: '-0.04em', color: 'var(--accent-orange)', lineHeight: 1 }}>{s.value}</span>
-                <span style={{ fontSize: 14, color: 'var(--color-text-primary)', fontWeight: 700, lineHeight: 1.3 }}>{s.label}</span>
-                <span style={{ fontSize: 13, color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>{s.desc}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* PROBLEM STATEMENT FORM */}
-      <section className="section" id="problem" style={{ background: 'linear-gradient(to bottom, transparent, rgba(255,98,0,0.03), transparent)' }}>
+      {/* PROBLEM STATEMENT FORM — first section on the page */}
+      <section className="section" id="problem" style={{ background: 'linear-gradient(to bottom, rgba(255,98,0,0.05), transparent)', paddingTop: 56 }}>
         <div className="container" style={{ maxWidth: 860 }}>
           <div style={{ textAlign: 'center', marginBottom: 36 }}>
             <span className="section-label">AI Solution Brief</span>
-            <h2 className="section-title">Write your<br /><em>problem statement</em></h2>
+            <h1 className="section-title">Write your<br /><em>problem statement</em></h1>
             <p style={{ fontSize: 15, color: 'var(--color-text-secondary)', lineHeight: 1.75, maxWidth: 560, margin: '0 auto' }}>
-              Describe your business challenge in plain language. Our AI will generate an instant structured solution overview tailored to your problem — then we will schedule a call to go deeper.
+              Describe your business challenge in plain language, by typing or speaking. Our AI will generate an instant structured solution overview tailored to your problem — then we will schedule a call to go deeper.
             </p>
           </div>
 
           {phase === 'idle' && (
             <div style={{ background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)', padding: '32px' }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-text-muted)', marginBottom: 12 }}>
-                Write your problem statement
-              </label>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
+                <label style={{ display: 'block', fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--color-text-muted)' }}>
+                  Write your problem statement
+                </label>
+                {speechSupported && (
+                  <button
+                    type="button"
+                    onClick={isListening ? stopListening : startListening}
+                    style={{
+                      display: 'inline-flex', alignItems: 'center', gap: 8, padding: '6px 14px', borderRadius: 999,
+                      fontSize: 12, fontWeight: 600, fontFamily: 'var(--font-mono)', cursor: 'pointer',
+                      border: isListening ? '1px solid rgba(255,60,60,0.4)' : '1px solid rgba(255,98,0,0.3)',
+                      background: isListening ? 'rgba(255,60,60,0.1)' : 'rgba(255,98,0,0.08)',
+                      color: isListening ? '#ff6060' : 'var(--accent-orange)',
+                    }}
+                  >
+                    <span style={{
+                      width: 8, height: 8, borderRadius: '50%',
+                      background: isListening ? '#ff6060' : 'var(--accent-orange)',
+                      animation: isListening ? 'consultPulse 1s ease-in-out infinite' : 'none',
+                    }} />
+                    {isListening ? 'Stop recording' : '🎤 Speak instead'}
+                  </button>
+                )}
+              </div>
               <textarea
                 value={problem}
                 onChange={e => setProblem(e.target.value)}
@@ -238,7 +294,7 @@ export default function Consult() {
                   width: '100%',
                   minHeight: 220,
                   background: 'var(--color-bg)',
-                  border: '1px solid var(--color-border)',
+                  border: isListening ? '1px solid rgba(255,60,60,0.4)' : '1px solid var(--color-border)',
                   borderRadius: 'var(--radius-lg)',
                   padding: '16px',
                   fontSize: 14,
@@ -249,9 +305,15 @@ export default function Consult() {
                   outline: 'none',
                   transition: 'border-color 0.2s',
                 }}
-                onFocus={e => e.target.style.borderColor = 'rgba(255,98,0,0.5)'}
-                onBlur={e => e.target.style.borderColor = 'var(--color-border)'}
+                onFocus={e => { if (!isListening) e.target.style.borderColor = 'rgba(255,98,0,0.5)' }}
+                onBlur={e => { if (!isListening) e.target.style.borderColor = 'var(--color-border)' }}
               />
+              {isListening && (
+                <p style={{ fontSize: 12, color: '#ff6060', fontFamily: 'var(--font-mono)', marginTop: 8, display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#ff6060', animation: 'consultPulse 1s ease-in-out infinite' }} />
+                  Listening… speak your problem statement, then tap "Stop recording"
+                </p>
+              )}
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 16, flexWrap: 'wrap', gap: 12 }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: problem.length < 30 ? 'var(--color-text-muted)' : '#00e5a0', letterSpacing: '0.04em' }}>
                   {problem.length < 30 ? `${30 - problem.length} more characters to unlock` : `✓ ${problem.length} characters — ready to submit`}
@@ -269,12 +331,37 @@ export default function Consult() {
           )}
 
           {phase === 'loading' && (
-            <div style={{ background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)', padding: '48px 32px', textAlign: 'center' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 20 }}>
-                <div style={{ width: 40, height: 40, border: '3px solid rgba(255,98,0,0.2)', borderTopColor: 'var(--accent-orange)', borderRadius: '50%', animation: 'consultSpin 0.8s linear infinite' }} />
+            <div style={{ background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)', padding: '48px 32px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 28 }}>
+                <div style={{
+                  width: 56, height: 56, borderRadius: '50%',
+                  background: 'conic-gradient(from 0deg, var(--accent-orange), rgba(255,98,0,0.08), var(--accent-orange))',
+                  animation: 'consultSpin 1.4s linear infinite',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                }}>
+                  <div style={{ width: 42, height: 42, borderRadius: '50%', background: 'var(--color-bg-elevated)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 19 }}>🧠</div>
+                </div>
                 <div>
-                  <p style={{ fontSize: 15, fontWeight: 600, color: 'var(--color-text-primary)', marginBottom: 6 }}>Analysing your problem statement…</p>
-                  <p style={{ fontSize: 13, color: 'var(--color-text-muted)' }}>Our AI is generating your custom solution overview</p>
+                  <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: 2, textAlign: 'center' }}>ThinkMindLabs AI Engine is working</p>
+                  <p style={{ fontSize: 12, color: 'var(--color-text-muted)', textAlign: 'center' }}>Generating your custom solution overview</p>
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 360 }}>
+                  {THINKING_STAGES.map((stage, i) => (
+                    <div key={stage} style={{ display: 'flex', alignItems: 'center', gap: 12, opacity: i <= thinkingStep ? 1 : 0.35, transition: 'opacity 0.4s' }}>
+                      <span style={{
+                        width: 18, height: 18, borderRadius: '50%', flexShrink: 0,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        border: i <= thinkingStep ? 'none' : '2px solid var(--color-border)',
+                        background: i < thinkingStep ? '#00e5a0' : (i === thinkingStep ? 'rgba(255,98,0,0.15)' : 'transparent'),
+                      }}>
+                        {i < thinkingStep && <span style={{ color: '#0a0a0a', fontSize: 10, fontWeight: 800, lineHeight: 1 }}>✓</span>}
+                        {i === thinkingStep && <span style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--accent-orange)', animation: 'consultPulse 0.9s ease-in-out infinite' }} />}
+                      </span>
+                      <span style={{ fontSize: 13, color: i === thinkingStep ? 'var(--color-text-primary)' : 'var(--color-text-muted)', fontWeight: i === thinkingStep ? 600 : 400 }}>
+                        {stage}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -318,7 +405,6 @@ export default function Consult() {
                   {metadata && (
                     <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
                       {[
-                        { label: 'Model', value: 'Haiku 3.5' },
                         { label: 'Tokens', value: metadata.outputTokens },
                         { label: 'Time', value: `${(metadata.processingTimeMs / 1000).toFixed(1)}s` },
                       ].map(m => (
@@ -433,6 +519,42 @@ export default function Consult() {
         </div>
       </section>
 
+      {/* PITCH / INTRO */}
+      <div className="page-hero" style={{ paddingTop: 48, paddingBottom: 48 }}>
+        <div className="container">
+          <span className="section-label">AI Consulting Practice</span>
+          <h2 className="section-title" style={{ fontSize: 'clamp(32px, 5vw, 56px)', marginBottom: 16, maxWidth: 800 }}>
+            Your enterprise.<br /><em>AI-ready.</em>
+          </h2>
+          <p style={{ fontSize: 16, color: 'var(--color-text-secondary)', lineHeight: 1.75, maxWidth: 600, marginBottom: 28 }}>
+            ThinkMindLabs works with large enterprises to discover, design and deploy custom AI solutions — as products, models or sovereign stacks. We bring 100+ years of enterprise experience and an AI-native build team.
+          </p>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <a href="#process" className="btn btn-orange" style={{ padding: '12px 24px' }}>How We Work</a>
+          </div>
+        </div>
+      </div>
+
+      {/* TRUST BAR */}
+      <div style={{ borderBottom: '1px solid var(--color-border)', borderTop: '1px solid var(--color-border)', padding: '40px 0' }}>
+        <div className="container">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 32, alignItems: 'flex-start' }}>
+            {[
+              { value: '100+', label: 'Years of Combined Enterprise Expertise', desc: 'Deep multi-industry experience drawn from decades of building and scaling enterprise systems.' },
+              { value: '1 Day', label: 'To Your First Operational AI Agent', desc: 'Rapid deployment framework that enables enterprises to launch a functioning agent in days, not months.' },
+              { value: '100%', label: 'Battle-Tested AI Delivery Model', desc: 'Methodologies shaped by delivering reliable AI outcomes for enterprise clients across industries.' },
+              { value: '6', label: 'Distinct Enterprise Verticals Supported', desc: 'Delivering AI transformation across multiple sectors with repeatable, domain-specific playbooks.' },
+            ].map(s => (
+              <div key={s.label} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: 36, fontWeight: 800, letterSpacing: '-0.04em', color: 'var(--accent-orange)', lineHeight: 1 }}>{s.value}</span>
+                <span style={{ fontSize: 14, color: 'var(--color-text-primary)', fontWeight: 700, lineHeight: 1.3 }}>{s.label}</span>
+                <span style={{ fontSize: 13, color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>{s.desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* CONSULTING PRACTICES */}
       <section className="section">
         <div className="container">
@@ -527,6 +649,10 @@ export default function Consult() {
         __html: `
         @keyframes consultSpin {
           to { transform: rotate(360deg); }
+        }
+        @keyframes consultPulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.3; }
         }
         @media (max-width: 900px) {
           .consult-grid-3 { grid-template-columns: repeat(2, 1fr) !important; }
