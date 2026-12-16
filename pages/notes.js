@@ -6,8 +6,8 @@ const POSTS = [
   {
     tag: 'Product',
     date: 'Mar 2025',
-    title: 'Why we built OpenVoce.ai — and why it deploys in under 5 minutes',
-    excerpt: 'Most AI chatbot builders take weeks to configure and months to tune. We believed that was wrong. Here is how we engineered OpenVoce to be live in under 5 minutes without compromising on quality.',
+    title: 'Why we built Talkbu.com — and why it deploys in under 5 minutes',
+    excerpt: 'Most AI chatbot builders take weeks to configure and months to tune. We believed that was wrong. Here is how we engineered Talkbu to turn any website into a free voice and text AI agent in under 5 minutes, without compromising on quality.',
     featured: true,
     readTime: '6 min',
   },
