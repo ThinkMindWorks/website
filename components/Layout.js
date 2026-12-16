@@ -117,7 +117,7 @@ export default function Layout({ children }) {
             <div>
               <p className="footer-col-title">Products</p>
               <ul className="footer-links">
-                <li><a href="https://openvoce.ai" target="_blank" rel="noopener">OpenVoce.ai</a></li>
+                <li><a href="https://talkbu.com" target="_blank" rel="noopener">Talkbu.com</a></li>
                 <li><a href="https://pravakta.ai" target="_blank" rel="noopener">Pravakta.ai</a></li>
                 <li><a href="https://talkbuy.ai" target="_blank" rel="noopener">TalkBuy.ai</a></li>
                 <li><a href="https://agentfordoc.ai" target="_blank" rel="noopener">AgentForDoc.ai</a></li>

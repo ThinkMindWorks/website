@@ -5,7 +5,7 @@ export default function Document() {
     <Html lang="en" data-scroll-behavior="smooth">
       <Head>
         <meta charSet="utf-8" />
-        <meta name="description" content="ThinkMindLabs — AI Lab building deployment-ready AI products. OpenVoce.ai, Pravakta.ai, TalkBuy.ai, AgentForDoc.ai." />
+        <meta name="description" content="ThinkMindLabs — AI Lab building deployment-ready AI products. Talkbu.com, Pravakta.ai, TalkBuy.ai, AgentForDoc.ai." />
         <meta property="og:title" content="ThinkMindLabs — AI Lab. Born to Build." />
         <meta property="og:description" content="Build with AI. Build for AI. Build to integrate. Sovereign AI stacks and deployment-ready products for enterprise." />
         <meta property="og:url" content="https://thinkmindlabs.com" />

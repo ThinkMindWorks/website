@@ -19,7 +19,7 @@ const VALUES = [
 
 const MILESTONES = [
   { year: '2025', event: 'ThinkMindLabs founded in Gurugram by enterprise veterans with 100+ years of industry experience.' },
-  { year: '2026 Q1', event: 'OpenVoce.ai launched — world\'s fastest AI concierge agent. Zero to live in under 5 minutes.' },
+  { year: '2026 Q1', event: 'Talkbu.com launched — free AI agent builder that turns any website into a voice and text concierge. Zero to live in under 5 minutes.' },
   { year: '2026 Q2', event: 'Pravakta.ai launched — world\'s first AI Stack as a Service with 100+ pre-trained voice agents.' },
   { year: '2026 Q3', event: 'TalkBuy.ai launching soon — conversational retail AI for eCommerce, D2C and quick commerce.' },
   { year: '2026 Q4', event: 'AgentForDoc.ai launching soon — clinical AI agent for hospitals and healthcare providers.' },

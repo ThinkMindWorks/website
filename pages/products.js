@@ -3,20 +3,20 @@ import Link from 'next/link'
 
 const PRODUCTS = [
   {
-    tag: 'SaaS · Voice & Text AI Agent',
+    tag: 'Free · Voice & Text AI Agent',
     tagColor: '#ff6200',
     tagBg: 'rgba(255,98,0,0.12)',
-    title: 'OpenVoce.ai',
-    subtitle: "World's fastest AI concierge agent",
-    desc: "Create a Voice and Text AI Agent chatbot in minutes. OpenVoce acts as your concierge, pre-sales, sales, customer care, customer success and fulfillment officer — all in one agent. From zero to live in under 5 minutes.",
-    features: ['Live in under 5 minutes', 'Voice & Text native', 'Pre-sales & customer care', 'No ML expertise needed'],
+    title: 'Talkbu.com',
+    subtitle: "Your website, now with a voice. Free.",
+    desc: "Paste your website URL and Talkbu builds a voice and text AI agent that answers your customers around the clock, on your site and on printed QR codes. The world's first and only app that gets you an AI agent in under 5 minutes — no code, no credit card.",
+    features: ['Live in under 5 minutes', 'Voice & Text native', 'Multilingual replies', 'Free, no credit card needed'],
     status: 'Live',
     badge: 'World\'s Fastest',
     accent: '#ff6200',
     bg: 'linear-gradient(135deg, #1a0d00 0%, #111 100%)',
     image: 'https://www.thinkmindlabs.com/FreeAiChatbotopenvoce.png?width=1200',
-    url: 'https://openvoce.ai',
-    urlLabel: 'Visit openvoce.ai',
+    url: 'https://talkbu.com',
+    urlLabel: 'Visit talkbu.com',
   },
   {
     tag: 'PaaS · Enterprise AI Voice Stack',
@@ -82,7 +82,7 @@ const PRODUCTS = [
 ]
 
 const DELIVERY = [
-  { icon: '☁️', title: 'SaaS', desc: 'Fully managed, cloud-hosted. Sign up and deploy in minutes. OpenVoce.ai and TalkBuy.ai are SaaS-first.' },
+  { icon: '☁️', title: 'SaaS', desc: 'Fully managed, cloud-hosted. Sign up and deploy in minutes. Talkbu.com and TalkBuy.ai are SaaS-first.' },
   { icon: '⚙️', title: 'PaaS', desc: 'Platform on your infrastructure. You own the stack, we provide the intelligence. Pravakta.ai is our flagship PaaS.' },
   { icon: '🏛️', title: 'Custom Enterprise', desc: 'Sovereign AI deployments built to your spec — on your cloud, on-premise, or hybrid. Full IP and data ownership.' },
 ]
@@ -92,7 +92,7 @@ export default function Products() {
     <>
       <Head>
         <title>Products — ThinkMindLabs</title>
-        <meta name="description" content="OpenVoce.ai, Pravakta.ai, TalkBuy.ai, AgentForDoc.ai — deployment-ready AI products from ThinkMindLabs." />
+        <meta name="description" content="Talkbu.com, Pravakta.ai, TalkBuy.ai, AgentForDoc.ai — deployment-ready AI products from ThinkMindLabs." />
       </Head>
 
       <div className="page-hero">

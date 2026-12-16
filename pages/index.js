@@ -13,12 +13,12 @@ const HERO_LINES = [
 const PRODUCTS = [
   {
     year: '2026',
-    category: 'Voice & Text AI Agent · SaaS',
-    title: 'OpenVoce.ai',
+    category: 'Voice & Text AI Agent · Free',
+    title: 'Talkbu.com',
     bg: '#ff6200',
     textColor: '#000000',
     image: '/openvocheroban1.png',
-    url: 'https://openvoce.ai',
+    url: 'https://talkbu.com',
   },
   {
     year: '2026',
@@ -147,7 +147,7 @@ export default function Home() {
     <>
       <Head>
         <title>ThinkMindLabs — AI Lab. Born to Build.</title>
-        <meta name="description" content="ThinkMindLabs is an AI Lab building deployment-ready AI products. OpenVoce.ai, Pravakta.ai, TalkBuy.ai, AgentForDoc.ai — AI that works from minute one." />
+        <meta name="description" content="ThinkMindLabs is an AI Lab building deployment-ready AI products. Talkbu.com, Pravakta.ai, TalkBuy.ai, AgentForDoc.ai — AI that works from minute one." />
         <meta name="business-profile-verification" content="5uaP5rjoBc0Ro6gWRY16w-MNSRGoIZUNyxIvGR0VpWA" />
       </Head>
 
