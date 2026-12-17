@@ -17,7 +17,7 @@ const PRODUCTS = [
     title: 'Talkbu.com',
     bg: '#ff6200',
     textColor: '#000000',
-    image: '/openvocheroban1.png',
+    image: '/talkbuhero1.png',
     url: 'https://talkbu.com',
   },
   {
