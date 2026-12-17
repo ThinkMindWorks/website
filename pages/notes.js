@@ -56,8 +56,8 @@ const POSTS = [
   {
     tag: 'Engineering',
     date: 'Oct 2024',
-    title: 'How we use AI Workers to ship products as a team of 5',
-    excerpt: 'We are 5 humans. But we operate like a team of 100+. Our AI Workers handle code generation, testing, content, QA and deployment pipelines. This is our actual workflow.',
+    title: 'How we use AI Workers to ship products as a growing team of 20',
+    excerpt: 'We are many great minds put together — a growing remote team of over 20 humans. But we operate like a team of 100+. Our AI Workers handle code generation, testing, content, QA and deployment pipelines. This is our actual workflow.',
     readTime: '7 min',
   },
 ]
