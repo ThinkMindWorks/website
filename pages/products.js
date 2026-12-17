@@ -14,7 +14,7 @@ const PRODUCTS = [
     badge: 'World\'s Fastest',
     accent: '#ff6200',
     bg: 'linear-gradient(135deg, #1a0d00 0%, #111 100%)',
-    image: 'https://www.thinkmindlabs.com/FreeAiChatbotopenvoce.png?width=1200',
+    image: '/talkbuhero2.png',
     url: 'https://talkbu.com',
     urlLabel: 'Visit talkbu.com',
   },
