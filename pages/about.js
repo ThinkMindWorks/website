@@ -17,6 +17,23 @@ const VALUES = [
   { icon: '🤝', title: 'Human + AI Collaboration', desc: 'We are building the future of human and AI interaction — not replacing humans, but amplifying what humans can do.' },
 ]
 
+const LLM_LOGOS = [
+  { name: 'Claude (Anthropic)', icon: '🟠' },
+  { name: 'OpenAI / GPT', icon: '⚫' },
+  { name: 'Gemini (Google)', icon: '🔵' },
+  { name: 'Grok (xAI)', icon: '⚪' },
+  { name: 'Llama & open-weight models', icon: '🟣' },
+]
+
+const CAPABILITIES = [
+  { icon: '🧩', title: 'GenAI / ML Competency', desc: 'Certified competency across the major foundation model providers, applied with enterprise engineering discipline, not demo-ware.' },
+  { icon: '☁️', title: 'AWS Bedrock & SageMaker', desc: 'Hands-on experience deploying and scaling models on AWS Bedrock and SageMaker for enterprises that standardize on AWS.' },
+  { icon: '🛠️', title: 'LLM Fine-Tuning', desc: 'Fine-tuning and adapting foundation models on your proprietary data, so outputs reflect your domain, tone and policies.' },
+  { icon: '📚', title: 'RAG & Knowledge Base', desc: 'Retrieval-Augmented Generation pipelines and enterprise knowledge base implementations that keep answers grounded in your own data.' },
+  { icon: '🛡️', title: 'AI Governance & Compliance', desc: 'Guardrails, audit trails and policy enforcement built in from day one, so AI deployments meet enterprise governance and compliance needs.' },
+  { icon: '🤖', title: 'Agentic AI Development', desc: 'Multi-step, tool-using AI agents that plan, act and integrate with your systems — not single-shot chatbots.' },
+]
+
 const MILESTONES = [
   { year: '2025', event: 'ThinkMindLabs founded in Gurugram by enterprise veterans with 100+ years of industry experience, with a growing remote team now over 20 humans across Gurugram and Palo Alto.' },
   { year: '2026 Q1', event: 'Talkbu.com launched — free AI agent builder that turns any website into a voice and text concierge. Zero to live in under 5 minutes.' },
@@ -112,6 +129,46 @@ export default function About() {
                 <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', lineHeight: 1.65 }}>{v.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Enterprise AI Capabilities */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div style={{ textAlign: 'center', marginBottom: 32 }}>
+            <span className="section-label">Enterprise AI Capabilities</span>
+            <h2 className="section-title">Trained. Certified.<br /><em>Built for every LLM.</em></h2>
+            <p className="section-body" style={{ maxWidth: 640, margin: '16px auto 0' }}>
+              Our team is trained and certified across the major public LLM ecosystems — Claude, OpenAI, Gemini, Grok and other leading models — and knows how to bring enterprise best practices and production-grade solutions to each one.
+            </p>
+          </div>
+
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', marginBottom: 36 }}>
+            {LLM_LOGOS.map(l => (
+              <div key={l.name} style={{ display: 'flex', alignItems: 'center', gap: 8, background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 999, padding: '8px 16px' }}>
+                <span style={{ fontSize: 14 }}>{l.icon}</span>
+                <span style={{ fontSize: 13, color: 'var(--color-text-secondary)' }}>{l.name}</span>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16, marginBottom: 36 }} className="values-grid">
+            {CAPABILITIES.map(c => (
+              <div key={c.title} style={{ background: 'var(--color-bg-elevated)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)', padding: '22px 20px' }}>
+                <div style={{ fontSize: 26, marginBottom: 12 }}>{c.icon}</div>
+                <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: 6, letterSpacing: '-0.01em' }}>{c.title}</p>
+                <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', lineHeight: 1.65 }}>{c.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ background: 'linear-gradient(135deg, rgba(255,98,0,0.08), rgba(124,111,255,0.08))', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)', padding: '32px 28px', textAlign: 'center' }}>
+            <p style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-text-primary)', marginBottom: 8 }}>A ready army of Forward Deployed Engineers, on demand</p>
+            <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', lineHeight: 1.65, maxWidth: 680, margin: '0 auto 20px' }}>
+              Beyond our products, we field trained, certified Forward Deployed Engineers (FDEs) who embed with your team to design, build and deliver custom enterprise AI solutions — from architecture to production, on your infrastructure.
+            </p>
+            <Link href="/consult" className="btn btn-orange">Talk to Our FDE Team →</Link>
           </div>
         </div>
       </section>
