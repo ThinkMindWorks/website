@@ -282,7 +282,7 @@ export default function Contact() {
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
                 <span style={{ fontSize: 22 }}>🇮🇳</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent-orange)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Headquarters</span>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent-orange)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Headquarters · Development Lab</span>
               </div>
               <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 24, fontWeight: 700, letterSpacing: '-0.03em', marginBottom: 8 }}>
                 Gurugram, India

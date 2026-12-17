@@ -161,7 +161,7 @@ export default function Home() {
           <div className="hero-content">
             <div className="hero-badge animate-in">
               <span className="hero-badge-dot" />
-              AI Lab · 5 Humans · 100+ AI Workers
+              AI Lab · Many Great Minds · 100+ AI Workers
             </div>
             <h1 className="hero-title animate-in delay-1" style={{ transition: 'opacity 0.45s cubic-bezier(0.23,1,0.32,1), transform 0.45s cubic-bezier(0.23,1,0.32,1)', opacity: phase === 'exit' ? 0 : 1, transform: phase === 'exit' ? 'translateY(-24px) scale(0.97)' : phase === 'enter' ? 'translateY(24px) scale(0.97)' : 'translateY(0) scale(1)' }}>
               {current.top}<br /><em>{current.mid}</em><br />{current.bot}
@@ -260,7 +260,7 @@ export default function Home() {
               <div className="quote-avatar">🧠</div>
               <div>
                 <p className="quote-name">ThinkMindLabs Founders</p>
-                <p className="quote-role">100+ years of combined enterprise experience · Gurugram, India</p>
+                <p className="quote-role">100+ years of combined enterprise experience · Gurugram &amp; Palo Alto</p>
               </div>
             </div>
           </div>

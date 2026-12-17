@@ -4,8 +4,8 @@ import Link from 'next/link'
 const TEAM = [
   { emoji: '🧠', name: 'The Founders', role: 'Visionaries & Builders', desc: 'A select few with over 100 years of combined enterprise experience solving large business problems with technology. Now building AI.' },
   { emoji: '🤖', name: '100+ AI Workers', role: 'Always-On Builders', desc: 'Our AI workforce runs 24/7. They write code, test agents, train models, generate content, and ship products alongside our human team.' },
-  { emoji: '⚡', name: '5 Humans', role: 'AI-Native Developers', desc: 'Fresh out of college, generative minds who live and breathe AI. Every line of code, every agent, every product — built with AI at the core.' },
-  { emoji: '🌍', name: 'Global by Design', role: 'Gurugram, India', desc: 'Born in India, building for the world. Our products serve enterprise customers across healthcare, retail, financial services and more.' },
+  { emoji: '⚡', name: 'Many Great Minds', role: 'AI-Native Developers', desc: 'A growing team of over 20 humans, working remotely and building together, who live and breathe AI. Every line of code, every agent, every product — built with AI at the core.' },
+  { emoji: '🌍', name: 'Global by Design', role: 'Gurugram & Palo Alto', desc: 'Born in India, building for the world, with a development lab in Gurugram and an office in Palo Alto. Our products serve enterprise customers across healthcare, retail, financial services and more.' },
 ]
 
 const VALUES = [
@@ -18,7 +18,7 @@ const VALUES = [
 ]
 
 const MILESTONES = [
-  { year: '2025', event: 'ThinkMindLabs founded in Gurugram by enterprise veterans with 100+ years of industry experience.' },
+  { year: '2025', event: 'ThinkMindLabs founded in Gurugram by enterprise veterans with 100+ years of industry experience, with a growing remote team now over 20 humans across Gurugram and Palo Alto.' },
   { year: '2026 Q1', event: 'Talkbu.com launched — free AI agent builder that turns any website into a voice and text concierge. Zero to live in under 5 minutes.' },
   { year: '2026 Q2', event: 'Pravakta.ai launched — world\'s first AI Stack as a Service with 100+ pre-trained voice agents.' },
   { year: '2026 Q3', event: 'TalkBuy.ai launching soon — conversational retail AI for eCommerce, D2C and quick commerce.' },
@@ -31,7 +31,7 @@ export default function About() {
     <>
       <Head>
         <title>About — ThinkMindLabs</title>
-        <meta name="description" content="ThinkMindLabs — 5 AI-native humans, 100+ AI workers, and a mission to build deployment-ready AI products." />
+        <meta name="description" content="ThinkMindLabs — a growing team of 20+ AI-native humans, 100+ AI workers, and a mission to build deployment-ready AI products." />
       </Head>
 
       <div className="page-hero">
@@ -41,7 +41,7 @@ export default function About() {
             An AI Lab.<br /><em>Born to Build.</em>
           </h1>
           <p className="section-body">
-            We are a group of AI-native developers with generative minds, backed by founders with over 100 years of enterprise experience. Our mantra: Build with AI. Build for AI. Build to integrate with AI.
+            We are many great minds put together — a growing remote team of over 20 humans and many AI agents, backed by founders with over 100 years of enterprise experience. Our mantra: Build with AI. Build for AI. Build to integrate with AI.
           </p>
         </div>
       </div>
@@ -127,7 +127,7 @@ export default function About() {
               <div className="quote-avatar">⚡</div>
               <div>
                 <p className="quote-name">ThinkMindLabs Mantra</p>
-                <p className="quote-role">5 humans · 100+ AI Workers · Gurugram, India</p>
+                <p className="quote-role">20+ humans · 100+ AI Workers · Gurugram &amp; Palo Alto</p>
               </div>
             </div>
           </div>
