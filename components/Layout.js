@@ -24,6 +24,7 @@ export default function Layout({ children }) {
 
   const navLinks = [
     { href: '/products', label: 'Products' },
+    { href: '/services', label: 'Services' },
     { href: '/consult', label: 'Consult' },
     { href: '/ai-stack', label: 'AI Stack' },
     { href: '/about', label: 'About' },
@@ -128,6 +129,7 @@ export default function Layout({ children }) {
               <p className="footer-col-title">Company</p>
               <ul className="footer-links">
                 <li><Link href="/about">About</Link></li>
+                <li><Link href="/services">Services</Link></li>
                 <li><Link href="/consult">AI Consulting</Link></li>
                 <li><Link href="/notes">Notes</Link></li>
                 <li><Link href="/contact">Contact</Link></li>

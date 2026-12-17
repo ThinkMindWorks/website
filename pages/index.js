@@ -221,6 +221,22 @@ export default function Home() {
         </div>
       </section>
 
+      {/* SERVICES TEASER */}
+      <section className="section" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div style={{ background: 'linear-gradient(135deg, rgba(255,98,0,0.08), rgba(124,111,255,0.08))', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-xl)', padding: '36px 32px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 20 }}>
+            <div>
+              <span className="section-label">Beyond Our Products</span>
+              <h2 className="section-title" style={{ marginBottom: 6 }}>AI Consulting,<br /><em>Engineering &amp; Delivery.</em></h2>
+              <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', maxWidth: 480 }}>
+                Strategy, agentic AI engineering, custom LLM/RAG development, governance and on-demand Forward Deployed Engineering — for enterprises across India and the globe.
+              </p>
+            </div>
+            <Link href="/services" className="btn btn-orange" style={{ flexShrink: 0 }}>Explore Our Services →</Link>
+          </div>
+        </div>
+      </section>
+
       {/* PILLARS */}
       <section className="section" style={{ background: 'linear-gradient(to bottom, transparent, rgba(255,98,0,0.02), transparent)' }}>
         <div className="container">
